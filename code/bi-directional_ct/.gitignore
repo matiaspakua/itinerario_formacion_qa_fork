@@ -1,0 +1,8 @@
+# IntelliJ
+.idea/
+
+# VSCode
+.vscode/
+
+# Consumer
+consumer/target/

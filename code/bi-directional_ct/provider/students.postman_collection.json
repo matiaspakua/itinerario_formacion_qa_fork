@@ -1,0 +1,538 @@
+{
+	"info": {
+		"_postman_id": "2c04b47e-be2c-4ee5-831e-370ef5e7d5f2",
+		"name": "students",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "POST /students",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"have the student id value\", () => {",
+							"    var jsonData = pm.response.json();",
+							"    pm.environment.set(\"student_id\", jsonData.id);",
+							"});    ",
+							"",
+							"console.log(\"student_id:\",pm.environment.get(\"student_id\"));"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"content-type": true
+				}
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 808508,\n    \"name\": \"test\",\n    \"studentNumber\": 597928475,\n    \"email\": \"test.test@sngular.com\"\n}"
+				},
+				"url": {
+					"raw": "{{url_base}}/students",
+					"host": [
+						"{{url_base}}"
+					],
+					"path": [
+						"students"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "POST /students",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"name\":\"test\",\n    \"studentNumber\": 597928475,\n    \"email\": \"test.test@sngular.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url_base}}/students",
+							"host": [
+								"{{url_base}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 21 Mar 2022 16:15:34 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"6238a4a6c9828378c165e278\",\n    \"name\": \"test\",\n    \"studentNumber\": 597928475,\n    \"email\": \"test.test@sngular.com\"\n}"
+				}
+			]
+		},
+		{
+			"name": "PUT /students",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"content-type": true
+				}
+			},
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": \"{{student_id}}\",\n    \"name\": \"volmar updated\"\n}"
+				},
+				"url": {
+					"raw": "{{url_base}}/students",
+					"host": [
+						"{{url_base}}"
+					],
+					"path": [
+						"students"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "PUT /students",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": \"{{student_id}}\",\n    \"name\": \"volmar updated\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url_base}}/students",
+							"host": [
+								"{{url_base}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "plain",
+					"header": [
+						{
+							"key": "Content-Length",
+							"value": "0"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Apr 2022 14:46:45 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "GET /students/:id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Should have a JSON body\", () => {",
+							"    pm.response.to.be.withBody;",
+							"    pm.response.to.be.json;    ",
+							"});",
+							"",
+							"pm.test(\"Should have the correct payload\", () => {",
+							"    const student = pm.response.json();",
+							"    pm.expect(student).to.have.all.keys('id', 'name', 'studentNumber', 'email');",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {}
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url_base}}/students/{{student_id}}",
+					"host": [
+						"{{url_base}}"
+					],
+					"path": [
+						"students",
+						"{{student_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "GET /students/:id",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url_base}}/students/{{student_id}}",
+							"host": [
+								"{{url_base}}"
+							],
+							"path": [
+								"students",
+								"{{student_id}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Apr 2022 14:44:30 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"808508\",\n    \"name\": \"test\",\n    \"studentNumber\": 597928475,\n    \"email\": \"test.test@sngular.com\"\n}"
+				},
+				{
+					"name": "GET /students/:id (404)",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url_base}}/students/100",
+							"host": [
+								"{{url_base}}"
+							],
+							"path": [
+								"students",
+								"100"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": null,
+					"cookie": [],
+					"body": "{}"
+				}
+			]
+		},
+		{
+			"name": "GET /students",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Should have a JSON body\", () => {",
+							"    pm.response.to.be.withBody;",
+							"    pm.response.to.be.json;    ",
+							"});",
+							"",
+							"pm.test(\"Should have the correct payload\", () => {",
+							"    const students = pm.response.json();",
+							"    pm.expect(students).to.be.a('array');",
+							"",
+							"    for (var i = 0; i < students.length; i++) {",
+							"        pm.expect(students[i]).to.have.all.keys('id', 'name', 'studentNumber', 'email');",
+							"    }",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url_base}}/students",
+					"host": [
+						"{{url_base}}"
+					],
+					"path": [
+						"students"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "GET /students (no students)",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url_base}}/students",
+							"host": [
+								"{{url_base}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": null,
+					"cookie": [],
+					"body": "[]"
+				},
+				{
+					"name": "GET /students",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url_base}}/students",
+							"host": [
+								"{{url_base}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Apr 2022 14:49:05 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": \"613b3d3adbaf190698512036\",\n        \"name\": \"sara\",\n        \"studentNumber\": 0,\n        \"email\": null\n    },\n    {\n        \"id\": \"613b3e21dbaf190698512037\",\n        \"name\": \"pedro\",\n        \"studentNumber\": 0,\n        \"email\": null\n    },\n    {\n        \"id\": \"6238a4a6c9828378c165e278\",\n        \"name\": \"test\",\n        \"studentNumber\": 597928475,\n        \"email\": \"test.test@sngular.com\"\n    },\n    {\n        \"id\": \"808508\",\n        \"name\": \"volmar updated\",\n        \"studentNumber\": 0,\n        \"email\": null\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "DELETE /students",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{url_base}}/students/{{student_id}}",
+					"host": [
+						"{{url_base}}"
+					],
+					"path": [
+						"students",
+						"{{student_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "DELETE /students",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{url_base}}/students/{{student_id}}",
+							"host": [
+								"{{url_base}}"
+							],
+							"path": [
+								"students",
+								"{{student_id}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "plain",
+					"header": [
+						{
+							"key": "Content-Length",
+							"value": "0"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Apr 2022 14:46:07 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": null
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
